@@ -1,0 +1,169 @@
+JavaScript is a high-level programming language used to make web pages interactive and dynamic, forming the core foundation of the web alongside HTML and CSS.
+Java is a high-level, object-oriented programming language and computing platform first released by Sun Microsystems in 1995 and now maintained by Oracle. It compiles code into bytecode that runs on any device with a Java Virtual Machine (JVM), following the "write once, run anywhere" principle
+Node.js is an open-source, cross-platform JavaScript runtime environment that executes JavaScript code outside of a web browser.
+Node.js, explaining its fundamental nature and why it is a powerful tool for developers. It clarifies that Node.js is neither a framework nor a library, but rather a JavaScript runtime environment.
+Key takeaways include:
+JavaScript's original environment: Traditionally, JavaScript could only run inside a web browser because it relies on a specific JavaScript engine (such as Chrome's V8 engine) to execute code.
+The power of Node.js: By embedding the V8 engine with C++, Node.js allows JavaScript to run outside the browser on a machine. This enables developers to use JavaScript for server-side tasks, such as file handling and creating web servers, which were previously only possible with languages like C++.
+Created by Ryan Dahl in 2009 and currently maintained by the OpenJS Foundation, it is built on Google Chrome's V8 JavaScript engine. Before Node.js, JavaScript was primarily used for front-end web development inside browsers; Node.js allows developers to use JavaScript for back-end server-side programming as well.
+Understanding Versioning (LTS vs. Current)
+When downloading Node.js, you will see two main options: LTS and Current.
+LTS (Long Term Support): This is the stable, reliable version. It is intended for professional use or production environments where you cannot afford bugs or crashes.
+Current: This version includes the very latest features. It is like a beta version, meant for experimenting with new tools rather than building serious projects.
+What is NPM (Node Package Manager)?
+NPM is a tool that comes bundled with Node.js. Its job is to manage the external
+npm is the default package manager for Node.js and JavaScript, used to install, share, and manage reusable code libraries ("packages") and project dependencies. It comes bundled when you install Node.js and consists of a command-line interface (CLI), an online registry, and a website
+It explains that Node.js is a runtime environment for JavaScript designed for server-side development. The tutorial covers creating a basic JavaScript file, executing it via the terminal, understanding key differences between browser-based JavaScript and Node.js, and initializing a project using the Node Package Manager (NPM).
+Core Concepts
+Node.js Runtime: Unlike a browser, Node.js allows you to run JavaScript directly on your machine. It is powered by the V8 engine, which translates your code into machine language. However, it removes browser-specific objects like window or alert, as those are only relevant to web pages.
+Executing Code: You create a standard .js file and use the node command in your terminal to execute it. This allows you to interact with your computer's file system and build server-side applications.
+NPM (Node Package Manager): NPM is a tool that comes with Node.js. It helps you manage your project's configuration and external dependencies. Initializing a project with npm init creates a package.json file, which acts as the "brain" or configuration file for your project.
+Package.json Scripts: You can define custom shortcuts or commands in the scripts section of your package.json file. This is highly beneficial in production because it allows you to automate repetitive tasks, such as starting a server or performing database cleanups, simply by running npm start.
+Coding Example: Running a Basic Node.js Script
+Create a file named hello.js.
+Add the following code:
+javascript
+// This is a simple console log to test Node.js execution
+console.log("Hello! I am running this code in Node.js");
+Run it in your terminal:
+bash
+node hello.js
+Output:
+Hello! I am running this code in Node.js
+Coding Example: Using NPM to Manage Scripts
+Run npm init in your terminal and follow the prompts to generate a package.json file.
+Edit the scripts section inside package.json like this:
+"scripts": {
+"start": "node hello.js"
+}
+Instead of typing the full file name, you can now simply type this command in your terminal to run your project:
+bash
+npm start
+This is a standard practice because it makes it easier for others to run your project without needing to know which file is the entry point.
+
+Modular Programming in Node.js. It explains how developers can break down large applications into smaller, manageable files called modules, and how to link these files together using the require function and exports objects.
+Core Concepts
+Modular Programming: The practice of dividing code into separate files to improve organization and maintainability.
+Require Function: A built-in Node.js function used to import code, functions, or objects from another file or a package into your current file.
+Exports Object: A mechanism that allows you to make specific variables, functions, or objects within a module "public" so they can be accessed by other files.
+Module Types:
+Custom Modules: Files created by the developer (must start with ./ when requiring).
+Built-in Modules: Pre-installed Node.js modules like fs (File System) or http (Web Server), which can be imported by name without a file path.
+Practical Examples & Logic
+1. Creating and Exporting a Module
+Instead of keeping all logic in one file, you can move mathematical functions to a file named math.js.
+
+Logic: To share a function, you must attach it to the module.exports object.
+
+Code (math.js):
+javascript
+const add = (a, b) => a + b;
+const subtract = (a, b) => a - b;
+// Exporting multiple functions as an object
+module.exports = { add, subtract };
+2. Importing and Using a Module
+Logic: Use require to bring the functions into your main file. You can then use the functions as if they were defined locally.
+Code (app.js):
+javascript
+// Import the custom module
+const math = require('./math');
+// Using the imported functions
+console.log(math.add(5, 3));      // Output: 8
+console.log(math.subtract(10, 4)); // Output: 6
+3. Using Built-in Modules
+Logic: Node.js comes with powerful tools. You do not need a file path to access them; just use the package name.
+Code:
+javascript
+// Importing the built-in file system module
+const fs = require('fs');
+// Now you can use functions provided by the fs module
+// Example: console.log(fs);
+Key Takeaways
+File Paths Matter: Always use ./ when requiring your own files; otherwise, Node.js will look in its internal system folders and trigger an error.
+Avoid Overwriting: If you use module.exports multiple times to set a value, only the last assignment will persist. Use an object to group multiple exports together.
+Organization: As projects grow, modularity becomes essential to avoid having thousands of lines of code in a single file.
+
+In Node.js, the fs (File System) module provides methods to read from and write to files. Sync (synchronous) methods block code execution until the file operation finishes, while non-Sync (asynchronous) methods run in the background without blocking and use a callback function (or Promises via fs/promises).
+Detailed Explanation of Each Function
+1. fs.writeFile() (Asynchronous)
+What it does: Writes data to a file asynchronously. If the file does not exist, it creates it; if it already exists, it overwrites its content by default.
+How many arguments: 3 or 4 arguments (file, data, optional options, and callback).
+file: Path/filename (string, URL, or file descriptor).
+data: Content to write (string, Buffer, TypedArray, or DataView).
+options (optional): Encoding (e.g., 'utf8'), file mode, or flag—can be an object or an encoding string.
+callback: Function (err) => {} called when writing finishes.
+What is the output: The function itself returns undefined. The actual result is handled inside callback(err)—err is null on success or an Error object if something went wrong.
+2. fs.writeFileSync() (Synchronous)
+What it does: Writes data to a file synchronously, blocking the rest of the code until the write operation completes (or throws an error). Creates the file if missing, or overwrites it if present.
+How many arguments: 2 or 3 arguments (file, data, and optional options). There is no callback.
+What is the output: Returns undefined when successful. If an error occurs, it throws an exception (use try...catch to handle it).
+3. fs.readFile() (Asynchronous)
+What it does: Reads the entire contents of a file asynchronously without blocking the event loop.
+How many arguments: 2 or 3 arguments (file, optional options, and callback).
+file: Path/filename.
+options (optional): Object or encoding string such as 'utf8'.
+callback: Function (err, data) => {} executed once reading finishes.
+What is the output: The function itself returns undefined. Inside the callback:
+If no encoding is specified in options, data is a Buffer (raw binary bytes, e.g., <Buffer ... 48 65 6c 6f>).
+If encoding like 'utf8' is specified, data is a decoded string.
+4. fs.readFileSync() (Synchronous)
+What it does: Reads the entire contents of a file synchronously, pausing execution until the file is completely read.
+How many arguments: 1 or 2 arguments (file and optional options). There is no callback.
+What is the output: Directly returns the file contents:
+A Buffer if no encoding is given.
+A string if an encoding (such as 'utf8') is given.
+Throws an error if reading fails.
+Use fs.readFile() / fs.writeFile() (or fs.promises) in servers and web apps so you don't block other requests.
+Use fs.readFileSync() / fs.writeFileSync() mainly in startup scripts, CLI tools, or simple local scripts where blocking is acceptable.
+What fs.appendFileSync() Does
+fs.appendFileSync() is a synchronous (blocking) method from Node.js's fs module that adds (appends) data to the end of a file.
+If 'text.md' already exists, the new data is added at the end without erasing existing content.
+If 'text.md' does not exist, Node.js creates the file first and then writes the data.
+Because it is Sync, code execution pauses until the append finishes (or throws an error).
+Arguments and Output
+Arguments: 2 or 3 arguments — path ('text.md'), data (the second argument), and optional options (such as encoding or file mode).
+Output / Return Value: Returns undefined when successful; throws an Error if writing fails (wrap in try...catch to handle errors safely).
+Deep Dive: The Second Argument (new Date().getDate().toLocaleString())
+Your second argument is a chain of three expressions that produces a string representing the current day of the month:
+new Date()
+Creates a Date object holding the current date and time from the system clock.
+.getDate()
+Calls a method on that Date object that returns the day of the month as a number from 1 to 31 (for example, 23 for the 23rd of the month—not the day of the week like Monday, and not the month).
+.toLocaleString()
+Converts that number (23) into a locale-formatted string (such as "23"). For single-digit numbers or larger numbers in other contexts, .toLocaleString() formats numbers according to locale rules and returns a string type—which works cleanly as file data in fs.appendFileSync().
+What gets appended to text.md: Just the day number as text (for example, 23). Notice there is no newline (\n) or space added automatically, so if you run it multiple times in a row, text.md will become 232323 unless you add \n yourself (e.g., new Date().getDate().toLocaleString() + "\n").
+Return value of fs.appendFileSync(): undefined.
+1. fs.cpSync()
+What it does: Copies a file or an entire folder (including subfolders/files when recursive: true) to a new path.
+Arguments: 2 or 3 — src (source path), dest (destination path), optional options (e.g., { recursive: true }).
+Output: Returns undefined.
+2. fs.unlinkSync()
+What it does: Deletes (unlinks) a file or symbolic link (does not delete folders).
+Arguments: 1 — path (file path).
+Output: Returns undefined.
+3. fs.statSync()
+What it does: Gets metadata/details about a file or folder (size, creation/modified time, isFile(), isDirectory()).
+Arguments: 1 or 2 — path, optional options (e.g., { bigint: true }).
+Output: Returns an fs.Stats object containing the file/folder info.
+4. fs.statfsSync()
+What it does: Gets information about the file system / disk drive itself (total blocks, free space, block size), not a single file's details.
+Arguments: 1 or 2 — path (any path on that file system), optional options.
+Output: Returns an fs.StatFs object with file system stats.
+5. fs.mkdirSync()
+What it does: Creates a new directory (folder). Use { recursive: true } to create nested folders at once without error if they exist.
+Arguments: 1 or 2 — path (folder path), optional options / mode (e.g., { recursive: true }).
+Output: Returns undefined, or returns the first created folder path (string) if recursive: true is used.
+File Handling in Node.js using the built-in FS (File System) module. It demonstrates how developers can interact with their computer's storage to create, read, update, and delete files and directories directly through their server-side applications.
+Key Concepts
+The FS Module: This is a core Node.js module that comes pre-installed, allowing your programs to communicate with the operating system's file directory. You do not need to install anything extra to use it.
+Synchronous vs. Asynchronous Operations: The video highlights two distinct ways to run file commands:
+Synchronous (Sync): These operations happen one after another. The program waits for one task to finish before starting the next. If the file is large, this can temporarily "block" the application, meaning nothing else can happen until the task is complete.
+Asynchronous (Async): These operations allow the program to start a task and move on to the next one immediately without waiting. The results are handled later using a "callback" function. This is generally preferred in web development to keep applications fast and responsive.
+Writing Files: You can create new files or overwrite existing ones. If you use a standard write command, any existing data in the target file will be erased and replaced.
+Reading Files: This process retrieves content from an existing file. When reading, you usually specify an encoding (like UTF-8) to ensure the computer displays the text correctly.
+Appending Data: Unlike standard writing, appending allows you to add new information to the end of an existing file without deleting what was already there. This is extremely useful for keeping logs of user activity or system events over time.
+Managing Directories: You can use the file system module to create new folders (directories), including creating nested folders recursively if necessary.
+Maintenance Operations: Beyond writing and reading, the module supports administrative tasks such as:
+Copying: Creating a duplicate of a file with a different name.
+Deleting: Removing files (using an unlink command) or removing directories entirely.
+Status Checking: Retrieving metadata about a file, such as its size, creation time, or whether a specific path points to a file or a folder.
