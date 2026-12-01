@@ -1,1 +1,58 @@
-What is DNS
+What is DNS 
+Dns Domain name system is user friendly name for the ip address like Google.com
+
+Core Concepts of DNS
+
+name resolved server used to maping/translate a human readebal name like alphanumerical e.g www.hightest.com into ip address 
+FQDS full quriry domain system<----------> ip address 
+
+Definition and Purpose: DNS acts as a translation layer between domain names (like google.com) and their corresponding numerical IP addresses. This is essential because while humans prefer memorable text-based names, network devices and servers rely exclusively on IP addresses for communication.
+
+Namespace Hierarchy: The system is organized in a structured, hierarchical tree format:
+
+Root Domain: The highest level of the hierarchy, identified by a trailing dot.
+Top-Level Domain (TLD): These are categories such as .com, .in, or .gov, which help identify the nature or geography of a website.
+Second-Level Domain: This is the unique identifier for an entity or organization (e.g., google within google.com).
+Subdomains: Additional segments branching off from the second-level domain to create specific paths, such as mail.google.com.
+
+Operational Process: When a user enters a website name in a browser, a sequence of events occurs:
+
+A request is sent to a local DNS server or a public resolver.
+If the information is not cached, the server performs a lookup, consulting root servers and TLD servers to eventually locate the authoritative server that holds the specific IP address mapping.
+The found IP address is returned to the user's system, and this information is often cached locally for future efficiency, explaining why subsequent visits to the same website are faster.
+
+DNS Query Types: The video categorizes the requests used to resolve names:
+
+Recursive Queries: The DNS server takes full responsibility for completing the lookup, querying other servers on behalf of the client until a definitive answer or an error is returned.
+Iterative Queries: The server provides the best available information, often referring the request to another server in the hierarchy to continue the lookup process.
+
+Practical Demonstration: The narrator demonstrates how to manually verify these mappings using the nslookup command in a Windows terminal, highlighting how specific domains translate to their functional IP addresses.
+
+How to work internet 
+Golbal system of interconnected computer networks that used the internet protocol suits tcp/ip to communicate between networks and devices.
+Internet Definition: The internet is defined as a vast, global network of interconnected computers communicating through specific protocols.
+Network Infrastructure: Computers are connected via wired or wireless links. To manage the complexity of connecting numerous devices, routers are used to direct data efficiently to its intended destination.
+Role of ISPs: Individual networks are linked together by Internet Service Providers (ISPs), such as BSNL or Airtel, which form the broader global infrastructure.
+Modems: These devices are essential for translating analog signals from telephone lines into digital signals that computers can process.
+Data Transmission: When a user requests a website or video, the request is broken down into small data packets. Each packet contains information about its destination and how to reassemble with other packets.
+Web Servers and IP Addresses: Every website has a unique IP address. When a user requests content, their browser connects to the relevant web server using this address.
+Data Retrieval and Reassembly: Once the server locates the requested file (such as a video), it sends the content back as data packets. These packets are reassembled on the user's device to display the final content, such as HTML, CSS, JavaScript, and the media file.
+
+The TCP/IP model (Transmission Control Protocol/Internet Protocol) is a four-layer networking framework that governs how data is packaged, addressed, transmitted, routed, and received over the internet and computer networks. Standardized in RFC 1122 and deployed on ARPANET in 1983, it serves as the practical foundation of modern internet communication.
+Key Concepts of the TCP/IP Suite:
+
+Layered Architecture: The system consists of four functional layers, which simplify the older seven-layer OSI model:
+
+Application Layer: Manages user interaction and high-level protocols such as HTTP, HTTPS, and DNS.
+Transport Layer: Handles end-to-end communication and uses protocols like TCP and UDP to assign specific port numbers to applications.
+Internet Layer: Responsible for logical addressing, using IP addresses (IPv4 or IPv6) assigned by service providers to identify devices on the network.
+Link Layer: Manages physical addressing through MAC addresses, which ensure data is directed to the correct local hardware, such as a router or Wi-Fi access point.
+
+Addressing Mechanisms: Data transmission relies on three specific identifiers:
+
+MAC Address: A physical identifier for hardware.
+IP Address: A virtual or logical identifier for network identification.
+Port Number: An application-specific identifier to distinguish between multiple running programs.
+
+Data Transmission Process: When a user accesses a website, the process involves the application layer initiating the request, the transport layer designating the correct port, the internet layer determining the destination IP, and the link layer moving the packet between local network nodes. The video emphasizes that mastering these steps is essential for anyone pursuing fields like ethical hacking or network security.
+
